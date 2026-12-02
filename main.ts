@@ -23,6 +23,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const line = "Good luck. I'm going home.";
 
+// Guard: the gate only judges 1–200 characters of non-blank UTF-8 text,
+// so refuse to write anything that could never be judged.
+if (line.trim().length < 1 || line.length > 200) {
+  throw new Error(`Entry line is ${line.length} characters; the gate needs 1-200.`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
 console.log(`Wrote ${line.length} characters to /output/entry.txt`);
